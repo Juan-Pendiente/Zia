@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#ff6b9d">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="¿Salimos? ❤️">
+    <title>¿Salimos? ❤️ by JuanPA</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts for romantic styling -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Main proposal card -->
+        <div id="proposal-section" class="proposal-section">
+            <div class="hearts-bg"></div>
+            
+            <div class="content">
+                <!-- Profile images temporarily hidden -->
+                <!-- <div class="profile-images">
+                    <div class="profile-image">
+                        <img id="creator-image" src="config/messi.png" alt="Yo" onerror="this.style.display='none'">
+                        <span class="label">Yo</span>
+                    </div>
+                    <div class="heart-icon">❤️</div>
+                    <div class="profile-image">
+                        <img id="target-image" src="config/antonela.png" alt="Tú" onerror="this.style.display='none'">
+                        <span class="label">Tú</span>
+                    </div>
+                </div> -->
+
+                <h1 id="question-text" class="question">¿Te gustaría salir conmigo? <3</h1>
+                
+                <!-- Animated GIF to make it more engaging -->
+                <div class="question-gif-container">
+                    <img src="https://media1.tenor.com/m/Q00qNDfVO-cAAAAd/pucca-garu.gif" alt="Question GIF" class="question-gif">
+                </div>
+            </div>
+        </div>
+
+        <!-- Fixed bottom buttons container -->
+        <div class="buttons-container">
+            <div class="btn-wrapper yes-wrapper">
+                <button id="yes-btn" class="btn yes-btn">Sí</button>
+            </div>
+            <div class="btn-wrapper no-wrapper">
+                <button id="no-btn" class="btn no-btn">No</button>
+            </div>
+        </div>
+
+        <!-- Success screen (hidden by default) -->
+        <div id="success-section" class="success-section hidden">
+            <div class="success-content">
+                <h2 id="success-message">¡Lo sabía! 😊</h2>
+                <div class="question-gif-container">
+                    <img id="success-gif" src="https://farm4.static.flickr.com/3262/2720527056_ce94a0ffb4_o.gif" alt="Celebración" class="question-gif">
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+   <audio id="bg-music" preload="auto" loop>
+  <source src="music/song.mp3" type="audio/mpeg">
+</audio>
+
+<div id="unmute" style="
+  position:fixed; left:50%; bottom:18px; transform:translateX(-50%);
+  background:#111; color:#fff; padding:10px 14px; border-radius:999px;
+  font-family:system-ui, -apple-system, Segoe UI, Roboto, Ubuntu; font-size:14px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.25); z-index:9999; display:none;">
+  El sonido está bloqueado.
+  <button id="unmuteBtn" style="all:unset; cursor:pointer; font-weight:600; margin-left:8px;">
+    Activar sonido
+  </button>
+</div>
+<script>
+(function() {
+  const audio = document.getElementById('bg-music');
+  const pill  = document.getElementById('unmute');
+  const btn   = document.getElementById('unmuteBtn');
+
+  function tryPlayLoud() {
+    return audio.play();
+  }
+
+  function fallbackMuted() {
+    try { audio.muted = true; } catch(e) {}
+    audio.play().then(() => {
+      pill.style.display = 'block';
+    }).catch(() => {
+      pill.style.display = 'block';
+    });
+  }
+
+  btn.addEventListener('click', () => {
+    try { audio.muted = false; audio.currentTime = 0; } catch(e) {}
+    audio.play().then(() => {
+      pill.style.display = 'none';
+    }).catch(() => {});
+  });
+
+  if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    setTimeout(() => {
+      tryPlayLoud().catch(fallbackMuted);
+    }, 0);
+  } else {
+    document.addEventListener('DOMContentLoaded', () => {
+      tryPlayLoud().catch(fallbackMuted);
+    });
+  }
+
+  ['click','touchstart','keydown'].forEach(ev => {
+    window.addEventListener(ev, function once(){
+      if (!audio.paused && !audio.muted) return;
+      try { audio.muted = false; } catch(e) {}
+      audio.play().finally(() => {
+        pill.style.display = 'none';
+      });
+      window.removeEventListener(ev, once);
+    }, { once:true, passive:true });
+  });
+
+})();
+</script>
+
+    <script src="script.js"></script>
+</body>
+</html>
